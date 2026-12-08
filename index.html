@@ -243,6 +243,10 @@
     .ac-main { padding: 16px; }
     .charts-grid { grid-template-columns: 1fr; }
   }
+
+.principal-bank .banco-pill img{width:34px;height:34px;object-fit:contain;background:transparent;border-radius:0}
+.ac-sidebar.collapsed{width:64px;padding:12px 8px}.ac-sidebar.collapsed .tab-label,.ac-sidebar.collapsed .ac-brand>div:not(.brand-mark),.ac-sidebar.collapsed .ac-sync{display:none}.ac-sidebar.collapsed .tab{justify-content:center;padding:10px 4px}.ac-sidebar.collapsed .ac-theme-toggle{flex-wrap:wrap}.ac-sidebar.collapsed .ac-brand{justify-content:center}.ac-sidebar.collapsed .tab-alert{position:absolute;right:0;top:0}.ac-sidebar .tab{position:relative}#sidebar-toggle{margin-bottom:10px;background:transparent;color:inherit;border:1px solid #ffffff55}
+@media(max-width:700px){.ac-sidebar.collapsed{width:100%;flex-direction:row}.ac-sidebar.collapsed .ac-nav{display:flex;overflow:auto}}
 </style>
 
   <style>
@@ -675,12 +679,12 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
       <div>
         <div class="brand-name">AdtaCred</div>
         <div class="brand-sub">Correspondente banc&aacute;rio</div>
-        <div class="brand-version">VERSÃO 3.3</div>
+        <div class="brand-version">VERSÃO 3.8</div>
       </div>
     </div>
-    <nav class="ac-nav">
+    <button id="sidebar-toggle" onclick="toggleSidebar()" title="Recolher ou expandir menu" aria-label="Recolher ou expandir menu"><i class="ti ti-menu-2"></i></button><nav class="ac-nav">
       <button class="tab active" data-tab="dashboard"><i class="ti ti-chart-bar"></i><span class="tab-label">Dashboard</span></button>
-      <button class="tab" data-tab="propostas"><i class="ti ti-file-text"></i><span class="tab-label">Propostas</span></button>
+      <button class="tab" data-tab="followup"><i class="ti ti-calendar-time"></i><span class="tab-label">Follow-up</span></button><button class="tab" data-tab="propostas"><i class="ti ti-file-text"></i><span class="tab-label">Propostas</span></button>
       <button class="tab" data-tab="crm"><i class="ti ti-layout-kanban"></i><span class="tab-label">CRM Kanban</span></button>
       <button class="tab" data-tab="solicitacoes"><i class="ti ti-bell"></i><span class="tab-label">Formulário</span><span class="tab-alert" id="sol-bell-count">0</span></button>
       <button class="tab" data-tab="clientes"><i class="ti ti-users"></i><span class="tab-label">Clientes</span></button>
@@ -708,17 +712,8 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
       <button onclick="openRelatorioParceiro()"><i class="ti ti-report" style="font-size:13px; vertical-align:-2px; margin-right:4px;"></i>Relatório de parceiro</button>
     </div>
     <div class="filters-bar" id="dash-filters"></div>
-    <div class="grid-metrics grid-metrics-compact" id="dash-metrics"></div>
+    <h3>Entrada de negócios</h3><div class="grid-metrics grid-metrics-compact" id="entry-metrics"></div><p class="muted">Histórico: todos os status; uma operação por grupo. Valores antigos sem registro original são estimativas.</p><div class="charts-grid"><div class="card"><p class="card-title">Propostas recebidas por dia</p><div id="entry-count" class="chart-box" style="overflow-x:auto"></div></div><div class="card"><p class="card-title">Volume solicitado por dia</p><div id="entry-value" class="chart-box" style="overflow-x:auto"></div></div></div><h3>Carteira e produção</h3><div class="grid-metrics grid-metrics-compact" id="dash-metrics"></div>
     <p class="muted" style="font-size:10px; margin-top:-10px; margin-bottom:14px;">Valores não somam tentativas paralelas do mesmo cliente em bancos diferentes — apenas a que estiver marcada como "conta no volume" em cada proposta.</p>
-    <div class="card">
-      <p class="card-title"><i class="ti ti-alert-triangle"></i>Follow-ups pendentes</p>
-      <div class="funil-legend" style="margin-top:0; margin-bottom:10px;">
-        <span><span class="dot" style="background:#A23B32;"></span>Vencido</span>
-        <span><span class="dot" style="background:#A7752B;"></span>Vence em até 3 dias</span>
-        <span><span class="dot" style="background:#2E7D53;"></span>Mais de 3 dias pra vencer</span>
-      </div>
-      <div class="table-wrap"><table id="dash-followup-table"></table></div>
-    </div>
     <div class="charts-grid">
       <div class="card"><p class="card-title"><i class="ti ti-chart-bar"></i>Valor financiado por mês</p><div class="chart-box" id="chart-barra"></div></div>
       <div class="card"><p class="card-title"><i class="ti ti-chart-pie"></i>Valor por banco</p><div class="chart-box" id="chart-pizza"></div></div>
@@ -734,6 +729,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     </div>
   </div>
 
+  <div class="view" id="view-followup"><div class="section-head"><h2>Gestão de Follow-up</h2></div><div id="fu-metrics" class="grid-metrics grid-metrics-compact"></div><div class="filters-bar"><input id="fu-search" placeholder="Cliente, parceiro ou banco" oninput="renderFollowups()"><select id="fu-period" onchange="renderFollowups()"><option value="">Todas as datas</option><option value="late">Atrasados</option><option value="today">Hoje</option><option value="future">Próximos</option></select><select id="fu-status" onchange="renderFollowups()"><option value="">Todos os status</option><option>ATIVO</option><option>INATIVO</option></select><select id="fu-bank" onchange="renderFollowups()"></select><select id="fu-stage" onchange="renderFollowups()"></select><input type="date" id="fu-from" onchange="renderFollowups()" title="Data inicial"><input type="date" id="fu-to" onchange="renderFollowups()" title="Data final"><button onclick="clearFollowups()">Limpar</button></div><p id="fu-total" class="muted"></p><div class="table-wrap"><table id="dash-followup-table"></table></div></div>
   <!-- PROPOSTAS -->
   <div class="view" id="view-propostas">
     <div class="section-head">
@@ -1845,7 +1841,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     if (deletedId) parceiros = parceiros.filter(p => p.id !== deletedId);
     await safeSet('adtacred:parceiros', parceiros);
   }
-  async function savePropostas() { await safeSet('adtacred:propostas', propostas); }
+  async function savePropostas() { freezeEntries(); await safeSet('adtacred:propostas', propostas); }
   async function saveEtapas() { await safeSet('adtacred:kanban-etapas', kanbanEtapas); }
   async function saveSolicitacoes() { await safeSet('adtacred:solicitacoes', solicitacoes); }
   async function saveMetas() { await safeSet('adtacred:metas', metas); }
@@ -2085,8 +2081,8 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
       <div class="metric"><p class="metric-label">Quantidade de clientes</p><p class="metric-value">${clientesUnicos}</p></div>
       <div class="metric"><p class="metric-label">Ticket médio</p><p class="metric-value">${fmtMoney(ticketMedio)}</p></div>
       <div class="metric"><p class="metric-label">Propostas finalizadas</p><p class="metric-value">${finalizadas}</p></div>
-      <div class="metric"><p class="metric-label">Ativos e aprovados · histórico</p><p class="metric-value">${ativosAprovados.length}</p><p class="muted" style="font-size:9px;margin:4px 0 0;">${fmtMoney(soma(ativosAprovados))} em financiamento</p></div>
-      <div class="metric"><p class="metric-label">Ativos em produção · histórico</p><p class="metric-value">${ativosProducao.length}</p><p class="muted" style="font-size:9px;margin:4px 0 0;">${fmtMoney(soma(ativosProducao))} em financiamento</p></div>
+      <div class="metric"><p class="metric-label">Ativos e aprovados · histórico</p><p class="metric-value">${ativosAprovados.filter(p=>p.contarNoVolume!==false).length}</p><p class="muted" style="font-size:9px;margin:4px 0 0;">${fmtMoney(soma(ativosAprovados))} em financiamento</p></div>
+      <div class="metric"><p class="metric-label">Ativos em produção · histórico</p><p class="metric-value">${ativosProducao.filter(p=>p.contarNoVolume!==false).length}</p><p class="muted" style="font-size:9px;margin:4px 0 0;">${fmtMoney(soma(ativosProducao))} em financiamento</p></div>
     `;
 
     // Mês: inclui todas as etapas (inclusive reprovadas), mas soma apenas a ficha
@@ -2120,7 +2116,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     renderHBarChart('chart-parceiro', parceiroLabels, parceiroLabels.map(k => byParceiro[k]), parceiroLabels.map((_,i)=>PALETTE[i%PALETTE.length]));
 
     // Funil gráfico: larguras proporcionais ao volume de cada etapa, em formato de funil.
-    const funnelCounts = FUNIL_STAGES.map(stage => chartRows.filter(p => p.funil === stage).length);
+    const funnelCounts = FUNIL_STAGES.map(stage => chartRows.filter(p => p.funil === stage && p.contarNoVolume !== false).length);
     const maxCount = Math.max(1, ...funnelCounts);
     $('#funil-bar').innerHTML = FUNIL_STAGES.map((stage, i) => {
       const width = Math.max(24, (funnelCounts[i] / maxCount) * 100);
@@ -2128,30 +2124,27 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     }).join('');
     $('#funil-legend').innerHTML = FUNIL_STAGES.map((stage,i) => `<span><span class="dot" style="background:${FUNIL_STYLES[stage].fg}"></span>${stage}: ${funnelCounts[i]}</span>`).join('');
 
-    // Follow-up — preservado exatamente com os mesmos critérios e apresentação.
-    function diasAteVencer(dataFollowUp) { const d = daysSince(dataFollowUp); return d === null ? null : -d; }
-    const pending = rows.filter(p => p.funil !== 'FINALIZADO' && p.funil !== 'REPROVADO' && p.dataFollowUp)
-      .map(p => ({ p, dv: diasAteVencer(p.dataFollowUp) })).filter(x => x.dv !== null)
-      .sort((a, b) => a.dv - b.dv).slice(0, 10);
-    const tbl = $('#dash-followup-table');
-    tbl.innerHTML = pending.length
-      ? `<thead><tr><th>Cliente</th><th>Parceiro / corretor</th><th>Banco</th><th>Status</th><th>Follow-up</th><th>Observação</th><th></th></tr></thead><tbody class="followup-compact">${pending.map(({ p, dv }) => {
-          const cor = dv < 0 ? '#A23B32' : dv <= 3 ? '#A7752B' : '#2E7D53';
-          const texto = dv < 0 ? `VENCIDO HÁ ${Math.abs(dv)} DIA(S)` : dv === 0 ? 'VENCE HOJE' : `VENCE EM ${dv} DIA(S)`;
-          return `
-          <tr><td>${escapeHtml(clienteNome(p.clienteId))}</td><td>${escapeHtml(parceiroNome(p.parceiroId) || '—')}</td><td>${bancoPill(p.banco)}</td><td>${badgeFunil(p.funil)}</td>
-          <td><span style="display:inline-flex; align-items:center; gap:6px; font-weight:600; color:${cor};"><span style="width:6px; height:6px; border-radius:50%; background:${cor}; display:inline-block;"></span>${texto}</span></td>
-          <td class="followup-obs">${escapeHtml(p.observacao || '—')}</td>
-          <td><button class="icon-btn" onclick="goToProposal('${p.id}')"><i class="ti ti-arrow-right" style="font-size:12px;"></i></button></td></tr>`; }).join('')}</tbody>`
-      : `<tr><td class="empty">Nenhum follow-up pendente.</td></tr>`;
+    renderEntries();
   }
+  window.clearFollowups = function(){ ['fu-search','fu-period','fu-status','fu-bank','fu-stage','fu-from','fu-to'].forEach(id=>$('#'+id).value=''); renderFollowups(); };
+  window.renderFollowups = function(){
+    const today=localDay();
+    const all=propostas.filter(p=>p.dataFollowUp).map(p=>({p,date:isoDay(p.dataFollowUp)}));
+    const kind=x=>!x.date?'invalid':x.date<today?'late':x.date===today?'today':'future';
+    const opts=(id,values,label)=>{const el=$('#'+id),old=el.value;el.innerHTML='<option value="">'+label+'</option>'+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');el.value=old;};
+    opts('fu-bank',[...new Set(propostas.map(p=>p.banco).filter(Boolean))],'Todos os bancos');opts('fu-stage',FUNIL_STAGES,'Todas as etapas');
+    $('#fu-metrics').innerHTML=[['','Total agendado'],['late','Atrasados'],['today','Para hoje'],['future','Próximos']].map(([k,l])=>`<div class="metric" style="cursor:pointer" onclick="document.getElementById('fu-period').value='${k}';renderFollowups()"><p class="metric-label">${l}</p><p class="metric-value">${all.filter(x=>!k||kind(x)===k).length}</p></div>`).join('');
+    const q=$('#fu-search').value.toLowerCase();const rows=all.filter(x=>{const p=x.p;return (!q||[clienteNome(p.clienteId),parceiroNome(p.parceiroId),p.corretor,p.banco].join(' ').toLowerCase().includes(q))&&(!$('#fu-period').value||kind(x)===$('#fu-period').value)&&(!$('#fu-status').value||normalizarStatusDash(p)===$('#fu-status').value)&&(!$('#fu-bank').value||p.banco===$('#fu-bank').value)&&(!$('#fu-stage').value||p.funil===$('#fu-stage').value)&&(!$('#fu-from').value||x.date>=$('#fu-from').value)&&(!$('#fu-to').value||x.date<=$('#fu-to').value);}).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+    $('#fu-total').textContent=rows.length+' registros encontrados';
+    $('#dash-followup-table').innerHTML='<thead><tr><th>Data</th><th>Situação</th><th>Cliente</th><th>Parceiro / corretor</th><th>Banco</th><th>Status</th><th>Etapa</th><th>Observação</th><th></th></tr></thead><tbody>'+rows.map(x=>{const p=x.p,k=kind(x);return `<tr><td>${escapeHtml(fmtDate(p.dataFollowUp))}</td><td style="color:${k==='late'?'#A23B32':k==='today'?'#A7752B':'#2E7D53'}">${({late:'ATRASADO',today:'HOJE',future:'PRÓXIMO',invalid:'DATA INVÁLIDA'})[k]}</td><td>${escapeHtml(clienteNome(p.clienteId))}</td><td>${escapeHtml([parceiroNome(p.parceiroId),p.corretor].filter(Boolean).join(' / '))}</td><td>${bancoPill(p.banco)}</td><td>${badgeStatus(p.status)}</td><td>${badgeFunil(p.funil)}</td><td>${escapeHtml(p.observacao||'—')}</td><td><button onclick="goToProposal('${p.id}')">Editar / reagendar</button></td></tr>`;}).join('')+'</tbody>';
+  };
   window.goToTab = function (tabName) {
     $$('.tab').forEach(t => t.classList.remove('active'));
     $$('.view').forEach(v => v.classList.remove('active'));
     $('.tab[data-tab="' + tabName + '"]').classList.add('active');
     $('#view-' + tabName).classList.add('active');
   };
-  window.goToFollowups = function () { goToTab('dashboard'); setTimeout(() => { const el = document.getElementById('dash-followup-table'); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 80); };
+  window.goToFollowups = function(){goToTab('followup');renderFollowups();};
   window.goToProposal = function (id) {
     $$('.tab').forEach(t => t.classList.remove('active'));
     $$('.view').forEach(v => v.classList.remove('active'));
@@ -2290,9 +2283,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
           const membros = p.grupoId ? propostas.filter(x => x.grupoId === p.grupoId) : [p];
           const principal = membros.find(x => x.contarNoVolume !== false) || membros.find(x => x.status === 'ATIVO') || membros[0];
           const bancosUnicos = [...new Set(membros.map(m => m.banco).filter(Boolean))];
-          const bancoCell = membros.length > 1
-            ? `<span style="display:flex; align-items:center; gap:3px; flex-wrap:wrap;">${bancosUnicos.map(b => `<img src="${bancoLogo(b) || ''}" title="${escapeHtml(b)}" style="width:16px; height:16px; border-radius:50%; object-fit:cover; background:#fff; ${bancoLogo(b) ? '' : 'display:none;'}" />`).join('')}<span class="badge badge-blue" style="margin-left:2px;">${membros.length} BANCOS</span></span>`
-            : bancoPill(p.banco);
+          const bancoCell = `<span class="principal-bank">${bancoPill(principal.banco)}</span>${membros.length>1?` <span class="muted">+${membros.length-1} tratativa(s)</span>`:''}`;
           return `
           <tr>
             <td>${fmtDate(principal.dataCriacao)}</td>
@@ -2337,13 +2328,13 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     const tableHtml = siblings.length > 1 ? `
         <div class="table-wrap" style="padding:2px; margin-bottom:10px;">
           <table style="font-size:11px;">
-            <thead><tr><th>Banco</th><th>Parceiro</th><th>Valor financiado</th><th>Status</th><th>Status funil</th><th>Conta no volume</th><th></th></tr></thead>
+            <thead><tr><th>Banco</th><th>Parceiro</th><th>Valor financiado</th><th>Status</th><th>Status funil</th><th>Taxa a.a.</th><th>Conta no volume</th><th></th></tr></thead>
             <tbody>${siblings.map(s => `<tr ${s.id === currentId ? 'style="font-weight:600;"' : ''}>
               <td>${bancoPill(s.banco)}${s.id === currentId ? ' <span class="muted" style="font-size:9px;">(esta)</span>' : ''}</td>
               <td>${escapeHtml(parceiroNome(s.parceiroId))}</td>
               <td>${fmtMoney(s.valorFinanciado)}</td>
               <td>${badgeStatus(s.status || 'ATIVO')}</td>
-              <td>${badgeFunil(s.funil)}</td>
+              <td>${badgeFunil(s.funil)}</td><td>${s.taxaAcordada!==undefined && s.taxaAcordada!==null && s.taxaAcordada!=='' ? escapeHtml(s.taxaAcordada)+'%' : '—'}</td>
               <td style="text-align:center;"><input type="checkbox" style="width:14px;height:14px;min-width:14px;min-height:14px;accent-color:var(--ac-blue,#2563eb);cursor:pointer;vertical-align:middle;" ${s.contarNoVolume !== false ? 'checked' : ''} onchange="toggleContarNoVolume('${s.id}', this.checked)" /></td>
               <td>${s.id !== currentId ? `<button type="button" class="icon-btn" onclick="saveAndOpenProposal('${currentId}','${s.id}')" style="height:24px; font-size:10px;">Abrir</button>` : ''}</td>
             </tr>`).join('')}</tbody>
@@ -2534,7 +2525,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
           <div class="field"><label>Valor avaliação banco</label><input type="number" id="f-valorAvaliacaoBanco" value="${p.valorAvaliacaoBanco}" /></div>
           <div class="field"><label>Valor ITBI</label><input type="number" id="f-itbi" value="${p.itbi !== undefined && p.itbi !== '' ? p.itbi : (p.valorDespesas || '')}" /></div>
           <div class="field"><label>Prazo acordado (meses)</label><input type="number" id="f-prazoAcordado" value="${p.prazoAcordado}" /></div>
-          <div class="field"><label>Taxa acordada (% a.a.)</label><input type="number" step="0.01" id="f-taxaAcordada" value="${p.taxaAcordada}" /></div>
+          <div class="field"><label>Valor solicitado (R$)</label><input type="number" min="0" step="0.01" id="f-valorSolicitado" value="${escapeHtml(p.valorSolicitado ?? '')}" /></div><div class="field"><label>Taxa acordada (% a.a.)</label><input type="number" step="0.01" id="f-taxaAcordada" value="${p.taxaAcordada}" /></div>
           <div class="field"><label>Valor IQ</label><input type="number" id="f-valorIQ" value="${p.valorIQ}" /></div>
           <div class="field"><label>Possui IQ?</label><input type="text" id="f-possuiIQ" readonly /></div>
           <div class="field"><label>Valor total contratado (calculado)</label><input type="text" class="calc-highlight" id="f-valorTotalContratado" readonly /></div>
@@ -2632,6 +2623,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     if ($('#f-parceiroSearch').dataset.pending === 'true') { errEl.textContent = 'SELECIONE UM PARCEIRO DA LISTA OU A OPÇÃO SEM PARCEIRO.'; errEl.style.display = 'block'; $('#f-parceiroSearch').focus(); return false; }
     errEl.style.display = 'none';
     const existing = propostas.find(p => p.id === id) || {};
+    if(existing.id) freezeEntries();
     const data = Object.assign({}, existing, {
       id,
       clienteId: $('#f-clienteId').value, parceiroId: $('#f-parceiroId').value,
@@ -2643,6 +2635,9 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
       valorAvaliacaoBanco: $('#f-valorAvaliacaoBanco').value, itbi: $('#f-itbi').value,
       prazoAcordado: $('#f-prazoAcordado').value, taxaAcordada: $('#f-taxaAcordada').value, valorIQ: $('#f-valorIQ').value, valorDespesas: '',
     });
+    data.valorSolicitado = $('#f-valorSolicitado').value;
+    if(data.valorSolicitado!=='' && !Number.isFinite(Number(data.valorSolicitado)) || Number(data.valorSolicitado)<0){errEl.textContent='INFORME UM VALOR SOLICITADO VÁLIDO.';errEl.style.display='block';return false;}
+    if(!existing.id){data.valorSolicitadoOriginal=data.valorSolicitado!==''?Number(data.valorSolicitado):null;data.dataEntradaOriginal=dataCriacao;}
     const idx = propostas.findIndex(p => p.id === id);
     if (idx >= 0) propostas[idx] = data; else propostas.push(data);
     // A seleção manual de 'Conta no volume' prevalece ao salvar.
@@ -3086,7 +3081,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     let cliente = clientes.find(c => (c.cpf && s.cpf && c.cpf.replace(/\D/g,'')===s.cpf.replace(/\D/g,'')) || c.nome.trim().toLowerCase()===s.nome.trim().toLowerCase());
     if(!cliente){cliente={id:uid(),nome:s.nome,cpf:s.cpf||'',telefone:s.telefone||'',email:s.email||'',renda:s.renda||'',observacao:''};clientes.push(cliente);await saveClientes();}
     const grupoId=uid(); const hoje=new Date().toISOString().slice(0,10);
-    selecionados.forEach((b,i)=>propostas.push({id:uid(),grupoId,contarNoVolume:false,solicitacaoId:s.id,clienteId:cliente.id,parceiroId:'',corretor:s.corretor||'',banco:b,plataforma:PLATAFORMAS[0],numeroProposta:'',status:'ATIVO',funil:FUNIL_STAGES[0],dataCriacao:hoje,dataFollowUp:'',observacao:s.observacao||'',valorImovel:s.valorCompra||s.valorImovel||'',recProprios:s.entrada||'',fgts:s.fgts||'0',valorFinanciado:Math.max(0,(Number(s.valorCompra||s.valorImovel)||0)-(Number(s.entrada)||0)-(Number(s.fgts)||0)),valorAvaliacaoBanco:'',itbi:'',prazoAcordado:parseInt(s.prazo)||'',taxaAcordada:'',valorIQ:'',emitido:false,dataEmissao:'',kanbanEtapaId:'',kanbanHistory:[]}));
+    selecionados.forEach((b,i)=>propostas.push({id:uid(),grupoId,contarNoVolume:i===0,valorSolicitado:Math.max(0,(Number(s.valorCompra||s.valorImovel)||0)-(Number(s.entrada)||0)-(Number(s.fgts)||0)),solicitacaoId:s.id,clienteId:cliente.id,parceiroId:'',corretor:s.corretor||'',banco:b,plataforma:PLATAFORMAS[0],numeroProposta:'',status:'ATIVO',funil:FUNIL_STAGES[0],dataCriacao:hoje,dataFollowUp:'',observacao:s.observacao||'',valorImovel:s.valorCompra||s.valorImovel||'',recProprios:s.entrada||'',fgts:s.fgts||'0',valorFinanciado:Math.max(0,(Number(s.valorCompra||s.valorImovel)||0)-(Number(s.entrada)||0)-(Number(s.fgts)||0)),valorAvaliacaoBanco:'',itbi:'',prazoAcordado:parseInt(s.prazo)||'',taxaAcordada:'',valorIQ:'',emitido:false,dataEmissao:'',kanbanEtapaId:'',kanbanHistory:[]}));
     s.status='Processada'; await Promise.all([savePropostas(),saveSolicitacoes()]); closeModal('sol-bancos-modal-wrap'); renderAll(); goToTab('propostas'); showToast(`${selecionados.length} PROPOSTA(S) CRIADA(S) E VINCULADA(S) À MESMA OPERAÇÃO.`);
   };
 
@@ -4828,6 +4823,7 @@ body:has(#public-form-wrap[style*="block"]){background:#f4f2ed!important}
 
   function renderAll() {
     renderDashboard();
+    renderFollowups();
     renderPropostas();
     renderKanban();
     renderSolicitacoes();
@@ -4874,6 +4870,17 @@ body:has(#public-form-wrap[style*="block"]){background:#f4f2ed!important}
       knownSolicitacaoIds = new Set(list.map(s => s.id));
     } catch (e) { /* silencioso — próxima checagem tenta de novo */ }
   }
+
+
+  function localDay(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+  function isoDay(v){const t=String(v||'');let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):'';}
+  function entryGroups(){const groups=new Map();propostas.forEach(p=>{const k=p.grupoId||p.solicitacaoId||p.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);});return [...groups.values()];}
+  function entryRecord(g){const sorted=[...g].sort((a,b)=>(isoDay(a.dataEntradaOriginal||a.dataCriacao)||'9999').localeCompare(isoDay(b.dataEntradaOriginal||b.dataCriacao)||'9999'));const first=sorted[0];const saved=sorted.find(p=>p.valorSolicitadoOriginal!=null);const explicit=sorted.find(p=>p.valorSolicitado!==''&&p.valorSolicitado!=null);const src=solicitacoes.find(s=>s.id===first.solicitacaoId);const estimate=src?Math.max(0,Number(src.valorCompra||src.valorImovel||0)-Number(src.entrada||0)-Number(src.fgts||0)):Number(first.valorFinanciado)||0;return {date:isoDay(first.dataEntradaOriginal||first.dataCriacao),value:saved?Number(saved.valorSolicitadoOriginal):explicit?Number(explicit.valorSolicitado):estimate,estimated:saved?!!saved.entradaEstimada:!explicit,partner:first.parceiroId};}
+  function freezeEntries(){entryGroups().forEach(g=>{const r=entryRecord(g);g.forEach(p=>{p.dataEntradaOriginal=r.date;p.valorSolicitadoOriginal=r.value;p.entradaEstimada=r.estimated;});});}
+  function renderEntries(){const all=entryGroups().map(entryRecord).filter(r=>!dashFilters.parceiroId||mesmoId(r.partner,dashFilters.parceiroId));const rows=all.filter(r=>(!dashFilters.ano||r.date.slice(0,4)===dashFilters.ano)&&(!dashFilters.mes||r.date.slice(5,7)===dashFilters.mes));const today=all.filter(r=>r.date===localDay());const sum=a=>a.reduce((n,r)=>n+r.value,0);$('#entry-metrics').innerHTML=[['Propostas hoje',today.length],['Valor solicitado hoje',fmtMoney(sum(today))],['Propostas no período',rows.length],['Valor solicitado no período',fmtMoney(sum(rows))],['Ticket médio solicitado',fmtMoney(rows.length?sum(rows)/rows.length:0)],['Operações com valor estimado',rows.filter(r=>r.estimated).length]].map(([l,v])=>`<div class="metric"><p class="metric-label">${l}</p><p class="metric-value">${v}</p></div>`).join('');const dates=[...new Set(rows.map(r=>r.date).filter(Boolean))].sort();const counts=dates.map(d=>rows.filter(r=>r.date===d).length);const max=Math.max(1,...counts);$('#entry-count').innerHTML=`<div class="bars-v" style="min-width:${dates.length*48}px">${dates.map((d,i)=>`<div class="bar-col"><div class="bar-value">${counts[i]}</div><div class="bar-fill" style="height:${counts[i]/max*100}%;background:#0E4C42"></div><div class="bar-label">${d.slice(8)}/${d.slice(5,7)}</div></div>`).join('')}</div>`;renderBarChart('entry-value',dates.map(d=>d.slice(8)+'/'+d.slice(5,7)),dates.map(d=>sum(rows.filter(r=>r.date===d))),'#0E4C42');}
+  window.toggleSidebar=function(){const el=$('.ac-sidebar');const state=el.classList.toggle('collapsed');try{localStorage.setItem('adtacred:sidebarCollapsed',state?'1':'0');}catch(e){}};
+  try{if(localStorage.getItem('adtacred:sidebarCollapsed')==='1')$('.ac-sidebar').classList.add('collapsed');}catch(e){};
+  $$('.ac-nav .tab').forEach(t=>t.title=t.querySelector('.tab-label')?.textContent||'');
 
   loadTheme();
   loadAll().then(() => { checkNewSolicitacoes(true); setInterval(() => checkNewSolicitacoes(false), 30000); });

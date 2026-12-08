@@ -247,6 +247,7 @@
 .principal-bank .banco-pill img{width:34px;height:34px;object-fit:contain;background:transparent;border-radius:0}
 .ac-sidebar.collapsed{width:64px;padding:12px 8px}.ac-sidebar.collapsed .tab-label,.ac-sidebar.collapsed .ac-brand>div:not(.brand-mark),.ac-sidebar.collapsed .ac-sync{display:none}.ac-sidebar.collapsed .tab{justify-content:center;padding:10px 4px}.ac-sidebar.collapsed .ac-theme-toggle{flex-wrap:wrap}.ac-sidebar.collapsed .ac-brand{justify-content:center}.ac-sidebar.collapsed .tab-alert{position:absolute;right:0;top:0}.ac-sidebar .tab{position:relative}#sidebar-toggle{margin-bottom:10px;background:transparent;color:inherit;border:1px solid #ffffff55}
 @media(max-width:700px){.ac-sidebar.collapsed{width:100%;flex-direction:row}.ac-sidebar.collapsed .ac-nav{display:flex;overflow:auto}}
+.fu-filters .field{flex:1 1 135px;min-width:130px}.fu-filters .field:first-child{flex:2 1 220px}.fu-filters .field input,.fu-filters .field select{width:100%;min-width:0}.fu-filters button{flex:0 0 auto}
 </style>
 
   <style>
@@ -668,6 +669,23 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
 }
 </style>
 
+<style>
+/* V3.8.2 — ajustes visuais */
+#app #view-followup .fu-filters{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:10px;padding:12px 14px}
+#app #view-followup .fu-filters>.field{display:flex!important;flex:0 1 130px!important;width:130px!important;min-width:130px!important;max-width:100%}
+#app #view-followup .fu-filters>.field:first-child{flex:0 1 230px!important;width:230px!important}
+#app #view-followup .fu-filters>.field>label{display:block!important;font-size:10.5px;color:var(--ac-text-soft)}
+#app #view-followup .fu-filters>.funil-check-wrap{flex:0 1 170px!important;width:170px!important;min-width:170px!important}
+#app #view-followup .fu-filters>button{width:auto!important;flex:0 0 auto!important}
+#app .funil-check-panel input[type=checkbox]{appearance:auto!important;width:15px!important;height:15px!important;min-width:15px!important;flex:0 0 15px!important;padding:0!important;margin:0 6px 0 0!important;accent-color:var(--ac-primary)}
+#app .funil-check-panel label{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:6px!important}
+#app #funil-bar .funil-stage{clip-path:none!important;position:relative;isolation:isolate;background:transparent!important;color:#fff!important;padding:8px max(16px,4%);min-height:34px;min-width:min(210px,100%);font-size:12px;gap:8px}
+#app #funil-bar .funil-stage::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--stage-color,#475569);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%);filter:brightness(.72)}
+#app #funil-bar .funil-stage span{color:#fff!important;text-shadow:0 1px 2px #0008;line-height:1.2}
+#app #sidebar-toggle{display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:34px;flex-shrink:0;width:100%;background:#fff!important;color:#104d43!important;border:1px solid #fff!important;border-radius:6px;cursor:pointer;font-size:12px;font-weight:700}
+#app .ac-sidebar.collapsed #sidebar-toggle .toggle-label{display:none}
+@media(max-width:720px){#app #sidebar-toggle{width:38px}#app #sidebar-toggle .toggle-label{display:none}#app #view-followup .fu-filters>.field{flex:1 1 130px!important}#app #view-followup .fu-filters>.field:first-child{flex:1 1 100%!important}}
+</style>
 </head>
 <body>
 
@@ -679,10 +697,10 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
       <div>
         <div class="brand-name">AdtaCred</div>
         <div class="brand-sub">Correspondente banc&aacute;rio</div>
-        <div class="brand-version">VERSÃO 3.8</div>
+        <div class="brand-version">VERSÃO 3.8.2</div>
       </div>
     </div>
-    <button id="sidebar-toggle" onclick="toggleSidebar()" title="Recolher ou expandir menu" aria-label="Recolher ou expandir menu"><i class="ti ti-menu-2"></i></button><nav class="ac-nav">
+    <button type="button" id="sidebar-toggle" onclick="toggleSidebar()" title="Recolher ou expandir menu" aria-label="Recolher ou expandir menu" aria-expanded="true"><span class="toggle-arrow" aria-hidden="true">‹</span><span class="toggle-label">Recolher menu</span></button><nav class="ac-nav">
       <button class="tab active" data-tab="dashboard"><i class="ti ti-chart-bar"></i><span class="tab-label">Dashboard</span></button>
       <button class="tab" data-tab="followup"><i class="ti ti-calendar-time"></i><span class="tab-label">Follow-up</span></button><button class="tab" data-tab="propostas"><i class="ti ti-file-text"></i><span class="tab-label">Propostas</span></button>
       <button class="tab" data-tab="crm"><i class="ti ti-layout-kanban"></i><span class="tab-label">CRM Kanban</span></button>
@@ -715,8 +733,8 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     <h3>Entrada de negócios</h3><div class="grid-metrics grid-metrics-compact" id="entry-metrics"></div><p class="muted">Histórico: todos os status; uma operação por grupo. Valores antigos sem registro original são estimativas.</p><div class="charts-grid"><div class="card"><p class="card-title">Propostas recebidas por dia</p><div id="entry-count" class="chart-box" style="overflow-x:auto"></div></div><div class="card"><p class="card-title">Volume solicitado por dia</p><div id="entry-value" class="chart-box" style="overflow-x:auto"></div></div></div><h3>Carteira e produção</h3><div class="grid-metrics grid-metrics-compact" id="dash-metrics"></div>
     <p class="muted" style="font-size:10px; margin-top:-10px; margin-bottom:14px;">Valores não somam tentativas paralelas do mesmo cliente em bancos diferentes — apenas a que estiver marcada como "conta no volume" em cada proposta.</p>
     <div class="charts-grid">
-      <div class="card"><p class="card-title"><i class="ti ti-chart-bar"></i>Valor financiado por mês</p><div class="chart-box" id="chart-barra"></div></div>
-      <div class="card"><p class="card-title"><i class="ti ti-chart-pie"></i>Valor por banco</p><div class="chart-box" id="chart-pizza"></div></div>
+      <div class="card"><p class="card-title"><i class="ti ti-chart-bar"></i>Valor solicitado por mês</p><div class="chart-box" id="chart-barra"></div></div>
+      <div class="card"><p class="card-title"><i class="ti ti-chart-pie"></i>Valor por banco</p><div class="chart-box" id="chart-pizza"></div><div id="bank-performance" style="margin-top:16px"></div></div>
     </div>
     <div class="charts-grid">
       <div class="card"><p class="card-title"><i class="ti ti-chart-bar"></i>Valor financiado por etapa do funil</p><div class="chart-box" id="chart-cluster"></div></div>
@@ -729,7 +747,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     </div>
   </div>
 
-  <div class="view" id="view-followup"><div class="section-head"><h2>Gestão de Follow-up</h2></div><div id="fu-metrics" class="grid-metrics grid-metrics-compact"></div><div class="filters-bar"><input id="fu-search" placeholder="Cliente, parceiro ou banco" oninput="renderFollowups()"><select id="fu-period" onchange="renderFollowups()"><option value="">Todas as datas</option><option value="late">Atrasados</option><option value="today">Hoje</option><option value="future">Próximos</option></select><select id="fu-status" onchange="renderFollowups()"><option value="">Todos os status</option><option>ATIVO</option><option>INATIVO</option></select><select id="fu-bank" onchange="renderFollowups()"></select><select id="fu-stage" onchange="renderFollowups()"></select><input type="date" id="fu-from" onchange="renderFollowups()" title="Data inicial"><input type="date" id="fu-to" onchange="renderFollowups()" title="Data final"><button onclick="clearFollowups()">Limpar</button></div><p id="fu-total" class="muted"></p><div class="table-wrap"><table id="dash-followup-table"></table></div></div>
+  <div class="view" id="view-followup"><div class="section-head"><h2>Gestão de Follow-up</h2></div><div id="fu-metrics" class="grid-metrics grid-metrics-compact"></div><div class="filters-bar fu-filters"><div class="field"><label>Cliente / parceiro / banco</label><input id="fu-search" placeholder="Cliente, parceiro ou banco" oninput="renderFollowups()"></div><div class="field"><label>Situação</label><select id="fu-period" onchange="renderFollowups()"><option value="">Todas as datas</option><option value="late">Atrasados</option><option value="today">Hoje</option><option value="future">Próximos</option></select></div><div class="field"><label>Status</label><select id="fu-status" onchange="renderFollowups()"><option value="">Todos os status</option><option>ATIVO</option><option>INATIVO</option></select></div><div class="field"><label>Banco</label><select id="fu-bank" onchange="renderFollowups()"></select></div><div class="field funil-check-wrap"><label>Status funil</label><button type="button" id="fu-funil-btn" class="funil-check-btn" onclick="toggleFunilPanel('fu')">Todos</button><div class="funil-check-panel" id="fu-funil-panel"></div></div><div class="field"><label>Data inicial</label><input type="date" id="fu-from" onchange="renderFollowups()" title="Data inicial"></div><div class="field"><label>Data final</label><input type="date" id="fu-to" onchange="renderFollowups()" title="Data final"></div><button onclick="clearFollowups()">Limpar</button></div><p id="fu-total" class="muted"></p><div class="table-wrap"><table id="dash-followup-table"></table></div></div>
   <!-- PROPOSTAS -->
   <div class="view" id="view-propostas">
     <div class="section-head">
@@ -2087,9 +2105,9 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
 
     // Mês: inclui todas as etapas (inclusive reprovadas), mas soma apenas a ficha
     // principal de cada operação para não multiplicar pelo número de bancos.
-    const monthlyRows = chartRows.filter(p => p.contarNoVolume !== false);
+    const entryRows = dashboardEntryRows();
     const byMonth = {};
-    monthlyRows.forEach(p => { const k = p.dataCriacao ? p.dataCriacao.slice(0, 7) : 'S/DATA'; byMonth[k] = (byMonth[k] || 0) + (Number(p.valorFinanciado) || 0); });
+    entryRows.forEach(r => { const k = r.date.slice(0,7) || 'S/DATA'; byMonth[k] = (byMonth[k] || 0) + r.value; });
     const monthKeys = Object.keys(byMonth).sort();
     renderBarChart('chart-barra', monthKeys, monthKeys.map(k => byMonth[k]), '#0E4C42');
 
@@ -2105,6 +2123,25 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     if (!Object.prototype.hasOwnProperty.call(byBanco, 'SANTANDER')) byBanco['SANTANDER'] = 0;
     renderPieChart('chart-pizza', Object.keys(byBanco).filter(k=>byBanco[k]>0), Object.keys(byBanco).filter(k=>byBanco[k]>0).map(k=>byBanco[k]));
 
+    // Desempenho por banco: inclui decisões de fichas inativas e secundárias.
+    const decisions = new Map();
+    entryGroups().forEach(g=>{
+      const entry=entryRecord(g);
+      if(dashFilters.ano && entry.date.slice(0,4)!==dashFilters.ano) return;
+      if(dashFilters.mes && entry.date.slice(5,7)!==dashFilters.mes) return;
+      if(dashFilters.parceiroId && !mesmoId(entry.partner,dashFilters.parceiroId)) return;
+      g.forEach(p=>{
+        const raw=bancoNomeChave(p.banco||'N/D');
+        const bank=raw.includes('SANTANDER')?'SANTANDER':raw.includes('ITAU')?'ITAÚ':raw.includes('BRADESCO')?'BRADESCO':raw.includes('INTER')?'INTER':raw||'N/D';
+        if(!decisions.has(bank)) decisions.set(bank,{a:0,r:0,av:0,rv:0});
+        const d=decisions.get(bank), v=Number(p.valorFinanciado)||0;
+        if(['APROVADO','PRODUÇÃO','EFETIVADO','FINALIZADO'].includes(p.funil)){d.a++;d.av+=v;}
+        else if(p.funil==='REPROVADO'){d.r++;d.rv+=v;}
+      });
+    });
+    const pct=(n,t)=>t?(100*n/t).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
+    $('#bank-performance').innerHTML='<p class="card-title">Aprovação e reprovação por banco</p><p class="muted" style="font-size:11px">Todas as situações · data de entrada · por tratativa bancária · percentuais sobre decisões concluídas</p>'+([...decisions.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([bank,d])=>{const t=d.a+d.r;return `<div style="margin:12px 0"><strong>${escapeHtml(bank)}</strong><div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:5px 0"><span style="color:#27804d">Aprovadas: ${d.a} (${pct(d.a,t)}) · ${fmtMoney(d.av)}</span><span style="color:#b7473c">Reprovadas: ${d.r} (${pct(d.r,t)}) · ${fmtMoney(d.rv)}</span></div>${t?`<div style="display:flex;height:12px;border-radius:4px;overflow:hidden"><div style="background:#23764a;width:${100*d.a/t}%"></div><div style="background:#b7473c;width:${100*d.r/t}%"></div></div>`:'<span class="muted">Sem decisões concluídas</span>'}</div>`;}).join('')||'<p class="muted">Sem tratativas no período.</p>');
+
     // Etapas: ignora a seleção de etapas do filtro para sempre mostrar também REPROVADO.
     const clusterValues = FUNIL_STAGES.map(f => chartRows.filter(p => p.funil === f && p.contarNoVolume !== false).reduce((s, p) => s + (Number(p.valorFinanciado) || 0), 0));
     renderHBarChart('chart-cluster', FUNIL_STAGES, clusterValues, FUNIL_STAGES.map(f => FUNIL_STYLES[f].fg));
@@ -2116,25 +2153,41 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     renderHBarChart('chart-parceiro', parceiroLabels, parceiroLabels.map(k => byParceiro[k]), parceiroLabels.map((_,i)=>PALETTE[i%PALETTE.length]));
 
     // Funil gráfico: larguras proporcionais ao volume de cada etapa, em formato de funil.
-    const funnelCounts = FUNIL_STAGES.map(stage => chartRows.filter(p => p.funil === stage && p.contarNoVolume !== false).length);
+    const stages = [...FUNIL_STAGES];
+    const funnelCounts = stages.map(stage => entryRows.filter(r => r.stage === stage).length);
+    const unclassified = entryRows.length - funnelCounts.reduce((a,b)=>a+b,0);
+    if(unclassified){stages.push('SEM ETAPA');funnelCounts.push(unclassified);}
     const maxCount = Math.max(1, ...funnelCounts);
-    $('#funil-bar').innerHTML = FUNIL_STAGES.map((stage, i) => {
-      const width = Math.max(24, (funnelCounts[i] / maxCount) * 100);
-      return `<div class="funil-stage" style="width:${width}%;max-width:100%;background:${FUNIL_STYLES[stage].fg};"><span>${stage}</span><span>${funnelCounts[i]}</span></div>`;
+    $('#funil-bar').innerHTML = `<p class="muted">${entryRows.length} operações únicas · data de entrada · todas as situações</p>` + stages.map((stage, i) => {
+      const width = Math.max(30, (funnelCounts[i] / maxCount) * 100);
+      return `<div class="funil-stage" style="width:${width}%;max-width:100%;--stage-color:${FUNIL_STYLES[stage]?.fg || "#64748b"};"><span>${stage}</span><span>${funnelCounts[i]}</span></div>`;
     }).join('');
-    $('#funil-legend').innerHTML = FUNIL_STAGES.map((stage,i) => `<span><span class="dot" style="background:${FUNIL_STYLES[stage].fg}"></span>${stage}: ${funnelCounts[i]}</span>`).join('');
+    $('#funil-legend').innerHTML = stages.map((stage,i) => `<span><span class="dot" style="background:${FUNIL_STYLES[stage]?.fg || "#64748b"}"></span>${stage}: ${funnelCounts[i]}</span>`).join('');
 
     renderEntries();
   }
-  window.clearFollowups = function(){ ['fu-search','fu-period','fu-status','fu-bank','fu-stage','fu-from','fu-to'].forEach(id=>$('#'+id).value=''); renderFollowups(); };
+  const fuFunilSet = new Set();
+  window.onFollowFunilCheck = function(el){
+    if(el.checked) fuFunilSet.add(el.value); else fuFunilSet.delete(el.value);
+    renderFollowups();
+  };
+  window.clearFollowups = function(){ fuFunilSet.clear(); ['fu-search','fu-period','fu-status','fu-bank','fu-from','fu-to'].forEach(id=>$('#'+id).value=''); renderFollowups(); };
   window.renderFollowups = function(){
     const today=localDay();
     const all=propostas.filter(p=>p.dataFollowUp).map(p=>({p,date:isoDay(p.dataFollowUp)}));
     const kind=x=>!x.date?'invalid':x.date<today?'late':x.date===today?'today':'future';
     const opts=(id,values,label)=>{const el=$('#'+id),old=el.value;el.innerHTML='<option value="">'+label+'</option>'+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');el.value=old;};
-    opts('fu-bank',[...new Set(propostas.map(p=>p.banco).filter(Boolean))],'Todos os bancos');opts('fu-stage',FUNIL_STAGES,'Todas as etapas');
-    $('#fu-metrics').innerHTML=[['','Total agendado'],['late','Atrasados'],['today','Para hoje'],['future','Próximos']].map(([k,l])=>`<div class="metric" style="cursor:pointer" onclick="document.getElementById('fu-period').value='${k}';renderFollowups()"><p class="metric-label">${l}</p><p class="metric-value">${all.filter(x=>!k||kind(x)===k).length}</p></div>`).join('');
-    const q=$('#fu-search').value.toLowerCase();const rows=all.filter(x=>{const p=x.p;return (!q||[clienteNome(p.clienteId),parceiroNome(p.parceiroId),p.corretor,p.banco].join(' ').toLowerCase().includes(q))&&(!$('#fu-period').value||kind(x)===$('#fu-period').value)&&(!$('#fu-status').value||normalizarStatusDash(p)===$('#fu-status').value)&&(!$('#fu-bank').value||p.banco===$('#fu-bank').value)&&(!$('#fu-stage').value||p.funil===$('#fu-stage').value)&&(!$('#fu-from').value||x.date>=$('#fu-from').value)&&(!$('#fu-to').value||x.date<=$('#fu-to').value);}).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+    opts('fu-bank',[...new Set(propostas.map(p=>p.banco).filter(Boolean))],'Todos os bancos');const panel=$('#fu-funil-panel');
+    if(!panel.children.length) panel.innerHTML=FUNIL_STAGES.map(f=>`<label><input type="checkbox" value="${escapeHtml(f)}" onchange="onFollowFunilCheck(this)"> ${escapeHtml(f)}</label>`).join('');
+    panel.querySelectorAll('input').forEach(el=>el.checked=fuFunilSet.has(el.value));
+    $('#fu-funil-btn').textContent=fuFunilSet.size ? fuFunilSet.size+' selecionado(s)' : 'Todos';
+    const q=$('#fu-search').value.toLowerCase();const base=all.filter(x=>{const p=x.p;return (!q||[clienteNome(p.clienteId),parceiroNome(p.parceiroId),p.corretor,p.banco].join(' ').toLowerCase().includes(q))&&(!$('#fu-status').value||normalizarStatusDash(p)===$('#fu-status').value)&&(!$('#fu-bank').value||p.banco===$('#fu-bank').value)&&(!fuFunilSet.size||fuFunilSet.has(p.funil))&&(!$('#fu-from').value||x.date>=$('#fu-from').value)&&(!$('#fu-to').value||x.date<=$('#fu-to').value);}).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+    const rows=base.filter(x=>!$('#fu-period').value||kind(x)===$('#fu-period').value);
+    $('#fu-metrics').innerHTML=[['','Total agendado'],['late','Atrasados'],['today','Para hoje'],['future','Próximos']].map(([k,l])=>`<div class="metric" style="cursor:pointer" onclick="document.getElementById('fu-period').value='${k}';renderFollowups()"><p class="metric-label">${l}</p><p class="metric-value">${base.filter(x=>!k||kind(x)===k).length}</p></div>`).join('');
+    const visibleIds=new Set(rows.map(x=>x.p.id));
+    const uniqueFollow=entryGroups().map(g=>{const visible=g.filter(p=>visibleIds.has(p.id));return visible.find(p=>p.contarNoVolume===true)||visible.find(p=>p.contarNoVolume!==false)||visible[0];}).filter(Boolean);
+    const followValue=uniqueFollow.reduce((sum,p)=>sum+(Number(p.valorFinanciado)||0),0);
+    $('#fu-metrics').insertAdjacentHTML('beforeend',[['Valor total de financiamento',fmtMoney(followValue)],['Ticket médio',fmtMoney(uniqueFollow.length?followValue/uniqueFollow.length:0)]].map(([l,v])=>`<div class="metric"><p class="metric-label">${l}</p><p class="metric-value">${v}</p><p class="muted" style="font-size:10px">${uniqueFollow.length} operações únicas filtradas</p></div>`).join(''));
     $('#fu-total').textContent=rows.length+' registros encontrados';
     $('#dash-followup-table').innerHTML='<thead><tr><th>Data</th><th>Situação</th><th>Cliente</th><th>Parceiro / corretor</th><th>Banco</th><th>Status</th><th>Etapa</th><th>Observação</th><th></th></tr></thead><tbody>'+rows.map(x=>{const p=x.p,k=kind(x);return `<tr><td>${escapeHtml(fmtDate(p.dataFollowUp))}</td><td style="color:${k==='late'?'#A23B32':k==='today'?'#A7752B':'#2E7D53'}">${({late:'ATRASADO',today:'HOJE',future:'PRÓXIMO',invalid:'DATA INVÁLIDA'})[k]}</td><td>${escapeHtml(clienteNome(p.clienteId))}</td><td>${escapeHtml([parceiroNome(p.parceiroId),p.corretor].filter(Boolean).join(' / '))}</td><td>${bancoPill(p.banco)}</td><td>${badgeStatus(p.status)}</td><td>${badgeFunil(p.funil)}</td><td>${escapeHtml(p.observacao||'—')}</td><td><button onclick="goToProposal('${p.id}')">Editar / reagendar</button></td></tr>`;}).join('')+'</tbody>';
   };
@@ -4877,9 +4930,11 @@ body:has(#public-form-wrap[style*="block"]){background:#f4f2ed!important}
   function entryGroups(){const groups=new Map();propostas.forEach(p=>{const k=p.grupoId||p.solicitacaoId||p.id;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);});return [...groups.values()];}
   function entryRecord(g){const sorted=[...g].sort((a,b)=>(isoDay(a.dataEntradaOriginal||a.dataCriacao)||'9999').localeCompare(isoDay(b.dataEntradaOriginal||b.dataCriacao)||'9999'));const first=sorted[0];const saved=sorted.find(p=>p.valorSolicitadoOriginal!=null);const explicit=sorted.find(p=>p.valorSolicitado!==''&&p.valorSolicitado!=null);const src=solicitacoes.find(s=>s.id===first.solicitacaoId);const estimate=src?Math.max(0,Number(src.valorCompra||src.valorImovel||0)-Number(src.entrada||0)-Number(src.fgts||0)):Number(first.valorFinanciado)||0;return {date:isoDay(first.dataEntradaOriginal||first.dataCriacao),value:saved?Number(saved.valorSolicitadoOriginal):explicit?Number(explicit.valorSolicitado):estimate,estimated:saved?!!saved.entradaEstimada:!explicit,partner:first.parceiroId};}
   function freezeEntries(){entryGroups().forEach(g=>{const r=entryRecord(g);g.forEach(p=>{p.dataEntradaOriginal=r.date;p.valorSolicitadoOriginal=r.value;p.entradaEstimada=r.estimated;});});}
-  function renderEntries(){const all=entryGroups().map(entryRecord).filter(r=>!dashFilters.parceiroId||mesmoId(r.partner,dashFilters.parceiroId));const rows=all.filter(r=>(!dashFilters.ano||r.date.slice(0,4)===dashFilters.ano)&&(!dashFilters.mes||r.date.slice(5,7)===dashFilters.mes));const today=all.filter(r=>r.date===localDay());const sum=a=>a.reduce((n,r)=>n+r.value,0);$('#entry-metrics').innerHTML=[['Propostas hoje',today.length],['Valor solicitado hoje',fmtMoney(sum(today))],['Propostas no período',rows.length],['Valor solicitado no período',fmtMoney(sum(rows))],['Ticket médio solicitado',fmtMoney(rows.length?sum(rows)/rows.length:0)],['Operações com valor estimado',rows.filter(r=>r.estimated).length]].map(([l,v])=>`<div class="metric"><p class="metric-label">${l}</p><p class="metric-value">${v}</p></div>`).join('');const dates=[...new Set(rows.map(r=>r.date).filter(Boolean))].sort();const counts=dates.map(d=>rows.filter(r=>r.date===d).length);const max=Math.max(1,...counts);$('#entry-count').innerHTML=`<div class="bars-v" style="min-width:${dates.length*48}px">${dates.map((d,i)=>`<div class="bar-col"><div class="bar-value">${counts[i]}</div><div class="bar-fill" style="height:${counts[i]/max*100}%;background:#0E4C42"></div><div class="bar-label">${d.slice(8)}/${d.slice(5,7)}</div></div>`).join('')}</div>`;renderBarChart('entry-value',dates.map(d=>d.slice(8)+'/'+d.slice(5,7)),dates.map(d=>sum(rows.filter(r=>r.date===d))),'#0E4C42');}
-  window.toggleSidebar=function(){const el=$('.ac-sidebar');const state=el.classList.toggle('collapsed');try{localStorage.setItem('adtacred:sidebarCollapsed',state?'1':'0');}catch(e){}};
+  function dashboardEntryRows(){return entryGroups().map(g=>({...entryRecord(g),stage:(g.find(p=>p.contarNoVolume===true)||g.find(p=>p.contarNoVolume!==false)||g[0]).funil})).filter(r=>(!dashFilters.parceiroId||mesmoId(r.partner,dashFilters.parceiroId))&&(!dashFilters.ano||r.date.slice(0,4)===dashFilters.ano)&&(!dashFilters.mes||r.date.slice(5,7)===dashFilters.mes));}
+  function renderEntries(){const all=entryGroups().map(entryRecord).filter(r=>!dashFilters.parceiroId||mesmoId(r.partner,dashFilters.parceiroId));const rows=dashboardEntryRows();const today=all.filter(r=>r.date===localDay());const sum=a=>a.reduce((n,r)=>n+r.value,0);$('#entry-metrics').innerHTML=[['Propostas hoje',today.length],['Valor solicitado hoje',fmtMoney(sum(today))],['Propostas no período',rows.length],['Valor solicitado no período',fmtMoney(sum(rows))],['Ticket médio solicitado',fmtMoney(rows.length?sum(rows)/rows.length:0)],['Operações com valor estimado',rows.filter(r=>r.estimated).length]].map(([l,v])=>`<div class="metric"><p class="metric-label">${l}</p><p class="metric-value">${v}</p></div>`).join('');const dates=[...new Set(rows.map(r=>r.date).filter(Boolean))].sort();const counts=dates.map(d=>rows.filter(r=>r.date===d).length);const max=Math.max(1,...counts);$('#entry-count').innerHTML=`<div class="bars-v" style="min-width:${dates.length*48}px">${dates.map((d,i)=>`<div class="bar-col"><div class="bar-value">${counts[i]}</div><div class="bar-fill" style="height:${counts[i]/max*100}%;background:#0E4C42"></div><div class="bar-label">${d.slice(8)}/${d.slice(5,7)}</div></div>`).join('')}</div>`;renderBarChart('entry-value',dates.map(d=>d.slice(8)+'/'+d.slice(5,7)),dates.map(d=>sum(rows.filter(r=>r.date===d))),'#0E4C42');}
+  function syncSidebarToggle(){const b=$('#sidebar-toggle'), collapsed=$('.ac-sidebar').classList.contains('collapsed');b.setAttribute('aria-expanded',String(!collapsed));b.title=collapsed?'Expandir menu':'Recolher menu';b.querySelector('.toggle-arrow').textContent=collapsed?'›':'‹';} window.toggleSidebar=function(){const el=$('.ac-sidebar');const state=el.classList.toggle('collapsed');syncSidebarToggle();try{localStorage.setItem('adtacred:sidebarCollapsed',state?'1':'0');}catch(e){}};
   try{if(localStorage.getItem('adtacred:sidebarCollapsed')==='1')$('.ac-sidebar').classList.add('collapsed');}catch(e){};
+  syncSidebarToggle();
   $$('.ac-nav .tab').forEach(t=>t.title=t.querySelector('.tab-label')?.textContent||'');
 
   loadTheme();

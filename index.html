@@ -754,7 +754,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
       <h2>Propostas</h2>
       <div style="display:flex; gap:8px;">
         <input class="search-input" id="prop-search" placeholder="Buscar cliente ou nº proposta" />
-        <button onclick="goToFollowups()"><i class="ti ti-calendar-time" style="font-size:13px; vertical-align:-2px; margin-right:4px;"></i>Follow-up</button>
+
         <button onclick="openRelatorioParceiro()"><i class="ti ti-report" style="font-size:13px; vertical-align:-2px; margin-right:4px;"></i>Relatório de parceiro</button>
         <button onclick="openProposalForm()"><i class="ti ti-plus" style="font-size:13px; vertical-align:-2px; margin-right:4px;"></i>Nova proposta</button>
       </div>
@@ -1859,7 +1859,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     if (deletedId) parceiros = parceiros.filter(p => p.id !== deletedId);
     await safeSet('adtacred:parceiros', parceiros);
   }
-  async function savePropostas() { freezeEntries(); await safeSet('adtacred:propostas', propostas); }
+  async function savePropostas() { freezeEntries(); return await safeSet('adtacred:propostas', propostas); }
   async function saveEtapas() { await safeSet('adtacred:kanban-etapas', kanbanEtapas); }
   async function saveSolicitacoes() { await safeSet('adtacred:solicitacoes', solicitacoes); }
   async function saveMetas() { await safeSet('adtacred:metas', metas); }
@@ -1920,7 +1920,8 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
       const r = await localdb.set(key, JSON.stringify(val), true);
       if (!r) throw new Error('sem resposta');
       setSync(localdb.usingRemote ? 'SALVO NA PLANILHA GOOGLE' : 'SALVO NESTE NAVEGADOR (LOCAL)');
-    } catch (e) { setSync('FALHA AO SALVAR — TENTE NOVAMENTE'); }
+      return true;
+    } catch (e) { setSync('FALHA AO SALVAR — TENTE NOVAMENTE'); return false; }
   }
   function setSync(msg) { const el = $('#sync-status'); if (el) el.textContent = msg; }
 
@@ -2593,6 +2594,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
           <button onclick="closeModal('proposal-modal-wrap')">Cancelar</button>
           <button onclick="saveProposalForm('${p.id}', true)"><i class="ti ti-device-floppy" style="font-size:12px; vertical-align:-2px; margin-right:4px;"></i>Salvar e continuar</button>
           <button onclick="saveProposalForm('${p.id}', false)"><i class="ti ti-check" style="font-size:12px; vertical-align:-2px; margin-right:4px;"></i>Salvar e sair</button>
+          <button onclick="saveProposalForm('${p.id}', false, true)"><i class="ti ti-calendar-time" style="font-size:12px; vertical-align:-2px; margin-right:4px;"></i>Salvar e voltar ao Follow-up</button>
         </div>
       </div>`;
     wrap.classList.add('open');
@@ -2668,7 +2670,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     });
   };
 
-  window.saveProposalForm = async function (id, keepOpen) {
+  window.saveProposalForm = async function (id, keepOpen, returnFollowup = false) {
     const dataCriacao = $('#f-dataCriacao').value;
     const errEl = $('#f-error');
     if (!dataCriacao) { errEl.textContent = 'INFORME A DATA DA PROPOSTA.'; errEl.style.display = 'block'; return false; }
@@ -2695,7 +2697,8 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     if (idx >= 0) propostas[idx] = data; else propostas.push(data);
     // A seleção manual de 'Conta no volume' prevalece ao salvar.
     if (data.grupoId) autoPrincipalGrupo(data.grupoId);
-    await savePropostas();
+    const saved = await savePropostas();
+    if (!saved) { errEl.textContent = 'FALHA AO SALVAR — TENTE NOVAMENTE.'; errEl.style.display = 'block'; return false; }
     renderAll();
     if (keepOpen) {
       openProposalForm(id);
@@ -2703,6 +2706,7 @@ body.pf-public-mode .app { border:0; border-radius:0; min-height:100vh; backgrou
     } else {
       closeModal('proposal-modal-wrap');
       showToast('PROPOSTA SALVA.');
+      if (returnFollowup) goToFollowups();
     }
     return true;
   };
